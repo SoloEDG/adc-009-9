@@ -1,0 +1,17 @@
+node_modules/
+dist/
+native/test
+native/runner
+public/native-asan.json
+public/native-tsan.json
+
+__pycache__/
+*.dSYM/
+
+# PINRU annotation baseline
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.sample
