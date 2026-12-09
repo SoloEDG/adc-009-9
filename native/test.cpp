@@ -17,7 +17,8 @@ int main() {
    std::vector<std::thread> ts;
    for(int t=0;t<4;++t) ts.emplace_back([&]{uint64_t v;if(q.steal(v)){assert(v==uint64_t(round));++wins;}});
    if(q.pop(x)){assert(x==uint64_t(round));++wins;}
-   for(auto& t:ts)t.join(); assert(wins==1);
+   for(auto& t:ts)t.join();
+   assert(wins==1);
   }
  }
  std::cout << "empty/full/wraparound/single-task owner vs 4 thieves: PASS\n";

@@ -34,7 +34,8 @@ template<class Q> void run(const std::string& mode,size_t count,unsigned thieves
  }
  published=true;
  while(!abort.load()&&total.load()<count){if(q.pop(x))consume(0,x);else std::this_thread::yield();if(Clock::now()>deadline)abort=true;}
- for(auto& t:threads)t.join();auto seconds=std::chrono::duration<double>(Clock::now()-start).count();
+ for(auto& t:threads)t.join();
+ auto seconds=std::chrono::duration<double>(Clock::now()-start).count();
  std::vector<unsigned char> seen(count);size_t duplicates=0,invalid=0;for(auto& v:completed)for(auto task:v){if(task>=count)++invalid;else if(seen[task]++)++duplicates;}
  size_t missing=0;for(auto s:seen)if(!s)++missing;
  uint64_t reference=0;for(size_t i=0;i<count;++i)reference+=payload(i,work);
@@ -46,7 +47,8 @@ template<class Q> void run(const std::string& mode,size_t count,unsigned thieves
  auto rss=usage.ru_maxrss*1024;
  #endif
  std::cout<<"{\"mode\":\""<<mode<<"\",\"tasks\":"<<count<<",\"thieves\":"<<thieves<<",\"capacity\":"<<capacity<<",\"work\":"<<work<<",\"seconds\":"<<seconds<<",\"tasksPerSecond\":"<<(count/seconds)<<",\"peakRssBytes\":"<<rss<<",\"duplicates\":"<<duplicates<<",\"missing\":"<<missing<<",\"invalid\":"<<invalid<<",\"checksum\":\""<<checksum<<"\",\"exactOnce\":"<<(ok?"true":"false")<<",\"atomicsLockFree\":"<<(WorkDeque::lockFree()?"true":"false")<<",\"completedByWorker\":[";
- for(size_t i=0;i<completed.size();++i)std::cout<<(i?",":"")<<completed[i].size();std::cout<<"]}\n";
+ for(size_t i=0;i<completed.size();++i)std::cout<<(i?",":"")<<completed[i].size();
+ std::cout<<"]}\n";
  if(!ok)throw std::runtime_error("exact-once/checksum/deadline failure");
 }
 // Benchmark parameters are decimal integers, never a parsed numeric prefix.
